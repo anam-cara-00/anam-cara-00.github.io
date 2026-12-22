@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import letters from '$lib/letters.json';
+import letters from '#lib/letters.json';
 
 /** @type {import('./$types').PageLoad} */
 export function load({ params }) {
