@@ -20,7 +20,6 @@
 
         devPackages = with nixpkgs; [
           pkgs.nodejs
-          pkgs.pnpm
         ];
 
         postShellHook = "";
