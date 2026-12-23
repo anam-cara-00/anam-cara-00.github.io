@@ -4,14 +4,16 @@
     let { data } = $props();
     let storyScroller;
 
-    const openingMessage = '-----';
+    const openingMessage =
+        'Estaba muy preocupado al inicio de este año cuando se me ocurrio hacerte un rewind de los soniditos que haces, pense que no lograriamos llenar los 12 meses, pero aqui estamos, espero te guste...';
     const closingMessage =
-        'Te quiero mucho Andrea, gracias por compartir todo este tiempo conmigo, estuvimos tan cerca y nos la pasamos tan bien que hasta me dio material para poder preparate esta tonteria, con mucho amor de Alan.';
+        'Andrea... Gracias por compartir todo este tiempo conmigo. Estuvimos tan cerca y la pasamos tan bien que hasta me diste muy buen material para poder prepararte esta tontería. Me alegra mucho haber podido terminar este proyecto y tener algo que me recuerde todos esos buenos momentos. Te amo.';
 
     const months = [
         {
             name: 'Enero',
-            description: '**TE MUERDE EL PREPUCIO**... y se lo pone encima'
+            description:
+                'TE 🦷 MUERDE 😭 EL 🍆 PREPUCIO 💀... Y 🎀 SE 😭 LO 🫦 PONE 💀 ENCIMA 😭✨'
         },
         {
             name: 'Febrero',
@@ -21,7 +23,7 @@
         {
             name: 'Marzo',
             description:
-                'Yo te elegí por ser ARMY 💜🥹🫶🏻, besote a la fan #1 de los BTS 💋💜🐨🐹🐱🐿️🐥🐻🐰✨💜'
+                'Yo te elegí por ser ARMY 💜🥹🫶🏻, besote a la fan #1 de los BTS 💋'
         },
         {
             name: 'Abril',
@@ -289,6 +291,10 @@
         <div class="max-w-xl">
             <p class="mt-6 text-xl leading-relaxed text-white/75 sm:text-2xl">
                 {closingMessage}
+            </p>
+
+            <p class="mt-4 text-sm font-semibold text-white/70 italic">
+                Atentamente, Alan.
             </p>
             <a
                 href="/andrea-rewind"
