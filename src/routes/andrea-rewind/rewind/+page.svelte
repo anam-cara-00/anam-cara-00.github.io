@@ -6,7 +6,7 @@
 
     const openingMessage = '-----';
     const closingMessage =
-        'Te quiero mucho Andrea, gracias por compartir todo este tiempo conmigo, estuvimos tan cerca y no la pasamos tan bien que hasta me dio material para poder preparate esta tonteria, con mucho amor de Alan.';
+        'Te quiero mucho Andrea, gracias por compartir todo este tiempo conmigo, estuvimos tan cerca y nos la pasamos tan bien que hasta me dio material para poder preparate esta tonteria, con mucho amor de Alan.';
 
     const months = [
         {
@@ -74,10 +74,25 @@
     onMount(() => {
         const steps = storyScroller.querySelectorAll('.story-step');
         const videos = storyScroller.querySelectorAll('[data-scroll-video]');
+        const pauseOtherVideos = (playingVideo) => {
+            videos.forEach((video) => {
+                if (video !== playingVideo) video.pause();
+            });
+        };
+        const handleVideoPlay = (event) =>
+            pauseOtherVideos(event.currentTarget);
+
+        videos.forEach((video) =>
+            video.addEventListener('play', handleVideoPlay)
+        );
 
         if (!('IntersectionObserver' in window)) {
             steps.forEach((step) => step.classList.add('is-visible'));
-            return;
+            return () => {
+                videos.forEach((video) =>
+                    video.removeEventListener('play', handleVideoPlay)
+                );
+            };
         }
 
         const revealObserver = new IntersectionObserver(
@@ -92,9 +107,6 @@
             { threshold: 0.45 }
         );
 
-        const allowAutoplay = !window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches;
         const videoObserver = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
@@ -114,12 +126,14 @@
         );
 
         steps.forEach((step) => revealObserver.observe(step));
-        if (allowAutoplay)
-            videos.forEach((video) => videoObserver.observe(video));
+        videos.forEach((video) => videoObserver.observe(video));
 
         return () => {
             revealObserver.disconnect();
             videoObserver.disconnect();
+            videos.forEach((video) =>
+                video.removeEventListener('play', handleVideoPlay)
+            );
         };
     });
 </script>
@@ -144,7 +158,7 @@
     </a>
 
     <section
-        class="story-step flex min-h-[100svh] snap-start items-center justify-center px-6 py-24 text-center"
+        class="story-step flex min-h-[100svh] snap-start snap-always items-center justify-center px-6 py-24 text-center"
     >
         <div class="max-w-2xl">
             <h1 class="mt-5 text-4xl font-black tracking-tight sm:text-6xl">
@@ -167,7 +181,7 @@
 
     {#each timeline as month}
         <section
-            class="story-step flex min-h-[100svh] snap-start items-center justify-center px-6 py-24"
+            class="story-step flex min-h-[100svh] snap-start snap-always items-center justify-center px-6 py-24"
             aria-labelledby={`month-${month.number}`}
         >
             <div class="w-full max-w-5xl text-center">
@@ -190,83 +204,89 @@
             </div>
         </section>
 
-        <section
-            class="video-step flex min-h-[100svh] snap-start items-center justify-center px-6 py-20"
-            aria-label={`Videos y memes de ${month.name}`}
-        >
-            <div class="w-full max-w-4xl">
-                {#if month.videos.length}
-                    <div class="space-y-8">
-                        {#each month.videos as video}
-                            <article>
-                                <video
-                                    class="aspect-video w-full rounded-xl bg-black object-cover sm:rounded-2xl"
-                                    src={video.src}
-                                    controls
-                                    playsinline
-                                    preload="none"
-                                    aria-label={video.title}
-                                    data-scroll-video
-                                ></video>
-                                <div class="mt-4 sm:mt-5">
-                                    <p
-                                        class="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase"
-                                    >
-                                        Sonidito · {month.name} 2026
-                                    </p>
-                                    <h3
-                                        class="mt-2 text-xl font-bold sm:text-2xl"
-                                    >
-                                        {video.title}
-                                    </h3>
-                                    <p
-                                        class="mt-2 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base"
-                                    >
-                                        {video.description}
-                                    </p>
-                                </div>
-                            </article>
-                        {/each}
+        {#if month.videos.length}
+            {#each month.videos as video, videoIndex}
+                <section
+                    class="video-step flex min-h-[100svh] snap-start snap-always items-center justify-center px-6 py-28 sm:py-36"
+                    aria-label={`${video.title} · ${month.name} 2026`}
+                >
+                    <div class="w-full max-w-3xl">
+                        {#if month.videos.length > 1}
+                            <p
+                                class="mb-4 font-mono text-xs tracking-widest text-white/40"
+                            >
+                                {String(videoIndex + 1).padStart(2, '0')} / {String(
+                                    month.videos.length
+                                ).padStart(2, '0')}
+                            </p>
+                        {/if}
+                        <article>
+                            <video
+                                class="aspect-video max-h-[52svh] w-full rounded-xl bg-black object-contain sm:rounded-2xl"
+                                src={video.src}
+                                controls
+                                playsinline
+                                preload="none"
+                                aria-label={video.title}
+                                data-scroll-video
+                            ></video>
+                            <div class="mt-6 sm:mt-8">
+                                <p
+                                    class="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase"
+                                >
+                                    {month.name} 2026
+                                </p>
+                                <h3
+                                    class="mt-2 text-xl font-bold uppercase sm:text-2xl"
+                                >
+                                    {video.title}
+                                </h3>
+
+                                <p
+                                    class="mt-3 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base"
+                                >
+                                    {video.description}
+                                </p>
+                            </div>
+                        </article>
                     </div>
-                {:else}
-                    <article
-                        class="mx-auto flex max-w-2xl items-center gap-5 border-t border-white/10 py-6 sm:gap-7"
+                </section>
+            {/each}
+        {:else}
+            <section
+                class="video-step flex min-h-[100svh] snap-start snap-always items-center justify-center px-6 py-28 sm:py-36"
+                aria-label={`Videos y memes de ${month.name}`}
+            >
+                <article
+                    class="mx-auto flex w-full max-w-2xl items-center gap-5 border-t border-white/10 py-8 sm:gap-7 sm:py-10"
+                >
+                    <div
+                        class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/5 text-2xl text-orange-300 sm:h-20 sm:w-20"
                     >
-                        <div
-                            class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/5 text-2xl text-orange-300 sm:h-20 sm:w-20"
+                        <span aria-hidden="true">♫</span>
+                    </div>
+                    <div>
+                        <p
+                            class="text-xs font-bold tracking-[0.2em] text-orange-300/80 uppercase"
                         >
-                            <span aria-hidden="true">♫</span>
-                        </div>
-                        <div>
-                            <p
-                                class="text-xs font-bold tracking-[0.2em] text-orange-300/80 uppercase"
-                            >
-                                Meme / sonidito · {month.name} 2026
-                            </p>
-                            <h3 class="mt-2 text-lg font-bold sm:text-xl">
-                                {month.title}
-                            </h3>
-                            <p
-                                class="mt-1 text-sm leading-relaxed text-white/50"
-                            >
-                                {month.note}
-                            </p>
-                        </div>
-                    </article>
-                {/if}
-            </div>
-        </section>
+                            Meme / sonidito · {month.name} 2026
+                        </p>
+                        <h3 class="mt-2 text-lg font-bold sm:text-xl">
+                            {month.title}
+                        </h3>
+                        <p class="mt-2 text-sm leading-relaxed text-white/50">
+                            {month.note}
+                        </p>
+                    </div>
+                </article>
+            </section>
+        {/if}
     {/each}
 
     <section
-        class="story-step flex min-h-[100svh] snap-start items-center justify-center border-t border-white/10 px-6 py-20 text-center"
+        class="story-step flex min-h-[100svh] snap-start snap-always items-center justify-center border-t border-white/10 px-6 py-20 text-center"
     >
         <div class="max-w-xl">
-            <p
-                class="text-xs font-bold tracking-[0.3em] text-orange-300 uppercase"
-            >
-                Fin del rewind · 2026
-            </p>
             <p class="mt-6 text-xl leading-relaxed text-white/75 sm:text-2xl">
                 {closingMessage}
             </p>
