@@ -1,367 +1,308 @@
 <script>
+    import { onMount } from 'svelte';
+
+    let { data } = $props();
+    let storyScroller;
+
+    const openingMessage = '-----';
+    const closingMessage =
+        'Te quiero mucho Andrea, gracias por compartir todo este tiempo conmigo, estuvimos tan cerca y no la pasamos tan bien que hasta me dio material para poder preparate esta tonteria, con mucho amor de Alan.';
+
     const months = [
         {
             name: 'Enero',
-            icon: '❄️',
-            color: 'bg-orange-100',
-            accent: 'text-orange-800',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description: '**TE MUERDE EL PREPUCIO**... y se lo pone encima'
         },
         {
             name: 'Febrero',
-            icon: '💌',
-            color: 'bg-orange-50',
-            accent: 'text-orange-700',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description:
+                'El Miguel y esperemos que no le siga el Samuel, esta 🖕 pa los cuñeños'
         },
         {
             name: 'Marzo',
-            icon: '🌱',
-            color: 'bg-amber-100',
-            accent: 'text-amber-800',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description:
+                'Yo te elegí por ser ARMY 💜🥹🫶🏻, besote a la fan #1 de los BTS 💋💜🐨🐹🐱🐿️🐥🐻🐰✨💜'
         },
         {
             name: 'Abril',
-            icon: '🎓',
-            color: 'bg-orange-200',
-            accent: 'text-orange-900',
-            memes: [
-                {
-                    title: 'Meme o sonido de graduación',
-                    date: 'Fecha de graduación (opcional)',
-                    note: 'Añade aquí el sonido, meme o recuerdo de graduación.',
-                    soundUrl: ''
-                }
-            ]
+            description: 'Ay, te bañas, por favor 😭😭'
         },
         {
             name: 'Mayo',
-            icon: '🌼',
-            color: 'bg-yellow-100',
-            accent: 'text-orange-800',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description: '🐕🐕🐕🐕🐕 Scooby Doooby Doooo 🐕🐕🐕🐕🐕'
         },
         {
             name: 'Junio',
-            icon: '☀️',
-            color: 'bg-orange-100',
-            accent: 'text-orange-700',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description: 'Ajolocheinborns 🦎⚽'
         },
         {
             name: 'Julio',
-            icon: '🍉',
-            color: 'bg-amber-100',
-            accent: 'text-orange-900',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description: '🖐️🍑⛱️☀️'
         },
         {
             name: 'Agosto',
-            icon: '🌻',
-            color: 'bg-amber-100',
-            accent: 'text-orange-800',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description:
+                'Estuvieron buenos los Backrooms, Gema del año la verdad...'
         },
         {
             name: 'Septiembre',
-            icon: '🍂',
-            color: 'bg-orange-100',
-            accent: 'text-orange-800',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description:
+                'De saber que vendrías Te tendría un pastel, (que curioso que en nuestros cumpleaños hmmm 🤔)'
         },
         {
             name: 'Octubre',
-            icon: '🎃',
-            color: 'bg-orange-200',
-            accent: 'text-orange-900',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description: 'Thisss fuckin sheet 💩'
         },
         {
             name: 'Noviembre',
-            icon: '🍁',
-            color: 'bg-amber-100',
-            accent: 'text-orange-900',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description: '🐺'
         },
         {
             name: 'Diciembre',
-            icon: '🎄',
-            color: 'bg-orange-50',
-            accent: 'text-orange-800',
-            memes: [
-                {
-                    title: 'Añade aquí el primer meme o sonido',
-                    date: 'Fecha (opcional)',
-                    note: '¿Qué lo hizo gracioso o especial?',
-                    soundUrl: ''
-                }
-            ]
+            description: 'YOU 💅 GOT 😭 THEM 🤨 SISSY 💀 BOY 🎀 HANDS 🫦✨'
         }
     ];
 
-    let activeMonth = $state(null);
-    let monthDialog;
+    const timeline = $derived.by(() =>
+        months.map((month, index) => ({
+            ...month,
+            number: String(index + 1).padStart(2, '0'),
+            videos: data.videos.filter((video) => video.month === index + 1)
+        }))
+    );
 
-    function openMonth(month) {
-        activeMonth = month;
-        monthDialog?.showModal();
-    }
+    onMount(() => {
+        const steps = storyScroller.querySelectorAll('.story-step');
+        const videos = storyScroller.querySelectorAll('[data-scroll-video]');
 
-    function closeMonth() {
-        monthDialog?.close();
-    }
+        if (!('IntersectionObserver' in window)) {
+            steps.forEach((step) => step.classList.add('is-visible'));
+            return;
+        }
+
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.45 }
+        );
+
+        const allowAutoplay = !window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+        const videoObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    const video = entry.target;
+                    if (
+                        entry.isIntersecting &&
+                        entry.intersectionRatio >= 0.55
+                    ) {
+                        video.muted = false;
+                        video.play().catch(() => {});
+                    } else {
+                        video.pause();
+                    }
+                });
+            },
+            { threshold: [0, 0.55] }
+        );
+
+        steps.forEach((step) => revealObserver.observe(step));
+        if (allowAutoplay)
+            videos.forEach((video) => videoObserver.observe(video));
+
+        return () => {
+            revealObserver.disconnect();
+            videoObserver.disconnect();
+        };
+    });
 </script>
 
 <svelte:head>
-    <title>Andrea Rewind 2026</title>
+    <title>Andrea (Soniditos) Rewind · 2026</title>
     <meta
         name="description"
-        content="Un recorrido por los memes y sonidos que Andrea creó durante 2026."
+        content="Los memes, videos y soniditos de Andrea a lo largo de 2026."
     />
 </svelte:head>
 
-<main class="min-h-screen bg-[#fffaf7] px-4 py-6 sm:px-6 sm:py-10">
-    <div class="mx-auto max-w-6xl">
-        <a
-            href="/"
-            class="mb-6 inline-block font-semibold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-900 hover:decoration-blue-700"
-        >
-            ← Volver a la página principal
-        </a>
+<main
+    class="h-screen snap-y snap-mandatory overflow-y-auto scroll-smooth bg-[#111111] text-white"
+    bind:this={storyScroller}
+>
+    <a
+        href="/andrea-rewind"
+        class="fixed top-4 left-4 z-20 font-semibold text-orange-200 underline decoration-orange-400/50 decoration-2 underline-offset-4 transition hover:text-orange-100 hover:decoration-orange-200 sm:top-6 sm:left-6"
+    >
+        ← Volver
+    </a>
 
+    <section
+        class="story-step flex min-h-[100svh] snap-start items-center justify-center px-6 py-24 text-center"
+    >
+        <div class="max-w-2xl">
+            <h1 class="mt-5 text-4xl font-black tracking-tight sm:text-6xl">
+                Andrea <span class="text-orange-300">(Soniditos) Rewind</span>
+            </h1>
+
+            <p
+                class="text-xl font-bold tracking-[0.3em] text-orange-300 uppercase"
+            >
+                2026
+            </p>
+            <p
+                class="mx-auto mt-6 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg"
+            >
+                {openingMessage}
+            </p>
+            <p class="mt-12 text-sm text-white/35">Desliza para empezar ↓</p>
+        </div>
+    </section>
+
+    {#each timeline as month}
         <section
-            aria-label="Meses de 2026"
-            class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
+            class="story-step flex min-h-[100svh] snap-start items-center justify-center px-6 py-24"
+            aria-labelledby={`month-${month.number}`}
         >
-            {#each months as month, monthIndex}
-                <button
-                    type="button"
-                    aria-haspopup="dialog"
-                    aria-expanded={activeMonth?.name === month.name}
-                    onclick={() => openMonth(month)}
-                    class="group relative flex min-h-36 flex-col justify-between overflow-hidden rounded-2xl border border-black/5 {month.color} p-4 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-44 sm:p-5"
+            <div class="w-full max-w-5xl text-center">
+                <p
+                    class="font-mono text-lg tracking-[0.25em] text-orange-300/80"
                 >
-                    <span
-                        class="absolute -right-2 -bottom-5 text-7xl opacity-20 transition duration-300 group-hover:scale-110 group-hover:rotate-12 sm:text-8xl"
-                        aria-hidden="true"
-                    >
-                        {month.icon}
-                    </span>
-                    <span
-                        class="relative flex w-full items-center justify-between"
-                    >
-                        <span
-                            class="font-mono text-xs font-bold tracking-widest {month.accent}"
-                        >
-                            {String(monthIndex + 1).padStart(2, '0')} / 12
-                        </span>
-                    </span>
-                    <span
-                        class="relative mt-6 text-2xl font-black tracking-tight text-gray-900 sm:text-3xl"
-                    >
-                        {month.name}
-                    </span>
-                </button>
-            {/each}
+                    {month.number} / 12 - 2026
+                </p>
+                <h2
+                    id={`month-${month.number}`}
+                    class="mt-4 text-[clamp(4rem,16vw,11rem)] leading-none font-black tracking-tight"
+                >
+                    {month.name}
+                </h2>
+                <p
+                    class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
+                >
+                    {month.description}
+                </p>
+            </div>
         </section>
 
-        <dialog
-            bind:this={monthDialog}
-            aria-labelledby="month-dialog-title"
-            onclick={(event) => {
-                if (event.target === monthDialog) closeMonth();
-            }}
-            onclose={() => (activeMonth = null)}
-            class="rewind-modal m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-3xl bg-white p-0 text-gray-900 shadow-2xl"
+        <section
+            class="video-step flex min-h-[100svh] snap-start items-center justify-center px-6 py-20"
+            aria-label={`Videos y memes de ${month.name}`}
         >
-            {#if activeMonth}
-                <div
-                    class="relative overflow-hidden {activeMonth.color} px-6 py-7 sm:px-8"
-                >
-                    <span
-                        class="absolute -right-2 -bottom-8 text-8xl opacity-20"
-                        aria-hidden="true"
+            <div class="w-full max-w-4xl">
+                {#if month.videos.length}
+                    <div class="space-y-8">
+                        {#each month.videos as video}
+                            <article>
+                                <video
+                                    class="aspect-video w-full rounded-xl bg-black object-cover sm:rounded-2xl"
+                                    src={video.src}
+                                    controls
+                                    playsinline
+                                    preload="none"
+                                    aria-label={video.title}
+                                    data-scroll-video
+                                ></video>
+                                <div class="mt-4 sm:mt-5">
+                                    <p
+                                        class="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase"
+                                    >
+                                        Sonidito · {month.name} 2026
+                                    </p>
+                                    <h3
+                                        class="mt-2 text-xl font-bold sm:text-2xl"
+                                    >
+                                        {video.title}
+                                    </h3>
+                                    <p
+                                        class="mt-2 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base"
+                                    >
+                                        {video.description}
+                                    </p>
+                                </div>
+                            </article>
+                        {/each}
+                    </div>
+                {:else}
+                    <article
+                        class="mx-auto flex max-w-2xl items-center gap-5 border-t border-white/10 py-6 sm:gap-7"
                     >
-                        {activeMonth.icon}
-                    </span>
-                    <button
-                        type="button"
-                        onclick={closeMonth}
-                        aria-label="Cerrar ventana"
-                        class="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/75 text-xl text-gray-700 transition hover:rotate-90 hover:bg-white"
-                    >
-                        ×
-                    </button>
-                    <h2
-                        id="month-dialog-title"
-                        class="relative text-4xl font-black text-gray-900 sm:text-5xl"
-                    >
-                        {activeMonth.name}
-                    </h2>
-                </div>
-
-                <div class="space-y-3 p-5 sm:p-8">
-                    {#each activeMonth.memes as meme, memeIndex}
-                        <article
-                            class="rounded-2xl border border-gray-100 bg-[#fffdfb] p-4 sm:p-5"
+                        <div
+                            class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/5 text-2xl text-orange-300 sm:h-20 sm:w-20"
                         >
-                            <div
-                                class="flex flex-wrap items-center justify-between gap-2"
+                            <span aria-hidden="true">♫</span>
+                        </div>
+                        <div>
+                            <p
+                                class="text-xs font-bold tracking-[0.2em] text-orange-300/80 uppercase"
                             >
-                                <span
-                                    class="rounded-full bg-orange-100 px-2.5 py-1 text-xs font-bold text-orange-800"
-                                >
-                                    Meme {String(memeIndex + 1).padStart(
-                                        2,
-                                        '0'
-                                    )}
-                                </span>
-                                <span class="text-xs text-gray-400">
-                                    {meme.date}
-                                </span>
-                            </div>
-                            <h3 class="mt-3 text-lg font-bold text-gray-900">
-                                {meme.title}
+                                Meme / sonidito · {month.name} 2026
+                            </p>
+                            <h3 class="mt-2 text-lg font-bold sm:text-xl">
+                                {month.title}
                             </h3>
                             <p
-                                class="mt-2 text-sm leading-relaxed text-gray-600"
+                                class="mt-1 text-sm leading-relaxed text-white/50"
                             >
-                                {meme.note}
+                                {month.note}
                             </p>
-                            {#if meme.soundUrl}
-                                <audio
-                                    class="mt-4 w-full"
-                                    controls
-                                    src={meme.soundUrl}
-                                >
-                                    Tu navegador no admite audio.
-                                </audio>
-                            {/if}
-                        </article>
-                    {/each}
-                </div>
-            {/if}
-        </dialog>
-    </div>
+                        </div>
+                    </article>
+                {/if}
+            </div>
+        </section>
+    {/each}
+
+    <section
+        class="story-step flex min-h-[100svh] snap-start items-center justify-center border-t border-white/10 px-6 py-20 text-center"
+    >
+        <div class="max-w-xl">
+            <p
+                class="text-xs font-bold tracking-[0.3em] text-orange-300 uppercase"
+            >
+                Fin del rewind · 2026
+            </p>
+            <p class="mt-6 text-xl leading-relaxed text-white/75 sm:text-2xl">
+                {closingMessage}
+            </p>
+            <a
+                href="/andrea-rewind"
+                class="mt-10 inline-block font-semibold text-orange-200 underline decoration-orange-400/50 decoration-2 underline-offset-4 transition hover:text-orange-100 hover:decoration-orange-200"
+            >
+                Volver al inicio
+            </a>
+        </div>
+    </section>
 </main>
 
 <style>
-    .rewind-modal {
+    .story-step {
         opacity: 0;
-        transform: translateY(0.75rem) scale(0.97);
+        translate: 0 1.25rem;
+        filter: blur(4px);
         transition:
-            opacity 220ms ease,
-            transform 220ms ease,
-            overlay 220ms allow-discrete,
-            display 220ms allow-discrete;
+            opacity 650ms ease,
+            translate 650ms cubic-bezier(0.2, 0.75, 0.3, 1),
+            filter 650ms ease;
     }
 
-    .rewind-modal[open] {
+    :global(.story-step.is-visible) {
         opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-
-    .rewind-modal::backdrop {
-        background-color: rgb(23 19 35 / 0);
-        backdrop-filter: blur(0);
-        transition:
-            background-color 220ms ease,
-            backdrop-filter 220ms ease,
-            overlay 220ms allow-discrete;
-    }
-
-    .rewind-modal[open]::backdrop {
-        background-color: rgb(23 19 35 / 70%);
-        backdrop-filter: blur(4px);
-    }
-
-    @starting-style {
-        .rewind-modal[open] {
-            opacity: 0;
-            transform: translateY(0.75rem) scale(0.97);
-        }
-
-        .rewind-modal[open]::backdrop {
-            background-color: rgb(23 19 35 / 0);
-            backdrop-filter: blur(0);
-        }
+        translate: 0 0;
+        filter: blur(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .rewind-modal,
-        .rewind-modal::backdrop {
-            transition-duration: 0.01ms;
+        .story-step {
+            opacity: 1;
+            translate: none;
+            filter: none;
+            transition: none;
         }
     }
 </style>
