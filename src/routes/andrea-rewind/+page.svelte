@@ -61,6 +61,12 @@
         aria-label="Andrea Rewind 2026: ver el rewind"
         class="intro-panel group relative z-10 mx-auto block w-full max-w-4xl cursor-pointer rounded-[2rem] border border-white/15 bg-[#222222] px-6 py-10 text-center shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:bg-[#2d2d2d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-12 sm:py-14"
     >
+        <span
+            aria-hidden="true"
+            class="pointer-events-none absolute top-6 right-6 scale-50 text-3xl opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 sm:top-8 sm:right-8 sm:text-4xl"
+        >
+            🔊
+        </span>
         <h1
             class="text-5xl leading-[0.95] font-black tracking-tight sm:text-8xl lg:text-9xl"
         >
@@ -69,10 +75,11 @@
                 class="block bg-gradient-to-r from-orange-300 via-orange-400 to-amber-500 bg-clip-text text-transparent"
             >
                 <span
-                    class="mr-2 inline-block align-baseline text-[0.26em] font-semibold tracking-normal text-orange-200"
+                    class="mb-1 block text-[0.27em] font-semibold tracking-[0.12em] text-orange-200"
                 >
                     (Soniditos)
-                </span>Rewind
+                </span>
+                Rewind
             </span>
 
             <span
