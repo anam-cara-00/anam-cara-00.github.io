@@ -147,17 +147,27 @@
 
     <h2 class="text-2xl font-bold">Cartas virtuales:</h2>
     <ul class="my-3 list-inside list-disc">
-        {#each letters as letter, index}
+        {#each letters as letter}
             <li class="mt-2">
                 <a
                     href={`/letters/${letter.key}`}
                     class="text-blue-500 transition hover:text-blue-800 hover:underline"
-                    >{letter.title}{index === letters.length - 1
-                        ? ' 🆕✨'
-                        : ''}</a
+                    >{letter.title}</a
                 >
             </li>
         {/each}
+    </ul>
+
+    <h2 class="text-2xl font-bold">Andrea (Soniditos) Rewind</h2>
+    <ul class="my-3 list-inside list-disc">
+        <li class="mt-2">
+            <a
+                href="/andrea-rewind"
+                class="text-blue-500 transition hover:text-blue-800 hover:underline"
+            >
+                2026 🆕✨
+            </a>
+        </li>
     </ul>
 
     <h2 class="text-2xl font-bold">14 de febrero del 2026</h2>
